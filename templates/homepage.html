@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta name="author" content="{{author}}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        header {
+            padding: 20px 40px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .hero {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 0 0 20px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(220px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 24px;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .card:hover {
+            border-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <strong>{{title}}</strong>
+    </header>
+
+    <section class="hero">
+        {{content}}
+    </section>
+
+    <main>
+        <h2>Explore the knowledge base</h2>
+
+
+<div class="cards">
+
+    {% for page in pages %}
+
+        <a class="card" href="{{ page.url }}">
+
+            <h3>{{ page.title }}</h3>
+
+            <p>{{ page.description }}</p>
+
+        </a>
+
+    {% endfor %}
+
+</div>
+
+    </main>
+
+</body>
+</html>
