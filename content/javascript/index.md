@@ -11,13 +11,138 @@ tags:
 ---
 
 # JavaScript
+`JavaScript` files usually end with a `.js` file extension. The `<script>` tag is used to add a script to `HTML` and is usually added before the closing `</body>` tag.
 
-Welcome to the knowledge base.
+```html
+<script src="script.js"></script>
+```
 
-## Installation
+The `defer` attribute can be added to the `<script>` tag to control when `JavaScript` is executed. It allows the Browser to download the `JavaScript` while the `HTML` is read. The `JavaScript` code is only executed once the `HTML` has finished being parsed. Because the `JavaScript` is loaded in the background without blocking the `HTML`, the `<script>` can be moved to the `<head>` section of the page.
 
-Follow these instructions to get started.
+If working with `DOM` element, using `defer` prevents the `JavaScript` code executing before the element exists in the `DOM` preventing an error.
 
-## Configuration
+```html
+<script src="script.js" defer></script>
+```
 
-See the [configuration guide](reference/configuration.md).
+## Functions
+`Functions` are reusable blocks of code declared using the `function` keyword.
+
+```javascript
+function boo() {
+    // Code to be executed when the function is called
+}
+
+boo();      // Call the function
+```
+
+`Functions` can also be written using the more modern `arrow function` syntax.
+
+```javascript
+function boo = () => {
+    // Code to be executed when the function is called
+}
+```
+
+To further simplify this, a function can be written using shorthand syntax without a `return` statement.
+
+```javascript
+const multiply = (x, y) => x * y;
+```
+
+This is the function not using the shorthand syntax, but has a `return` statement.
+
+```javascript
+function multiply(x, y) {
+    return x * y;
+}
+
+multiply(5, 6);     // Call the function and pass values
+```
+
+### Parameters
+`Parameters` are variables that allow data to be passed into a function. They are placeholder values. A function can have multiple parameters.
+
+```javascript
+const greeting = (name, age) => {
+    console.log(`Hello, ${name}. You are ${age} years old.`);
+}
+
+greeting("Dan", 41);    // Call the function and pass values
+```
+
+`Default parameters` can be used in-place of values being passed as `arguments` when the function is called. A function that is called without any values will use the `default parameters`.
+
+```javascript
+const greeting = (name = "Peat", age = 9) => {
+    console.log(`Hello, ${name}. You are ${age} years old.`);
+}
+
+greeting("Dan", 41);    // Call the function and pass values
+```
+
+If a function has a single `parameter`, such as `name`, the braces can be removed.
+
+```javascript
+const greeting = name => console.log("Hello, " + name);
+```
+
+A `template literal` can also be used to make the code easier to read.
+
+```javascript
+const greeting = name => console.log(`Hello, ${name}`);
+```
+
+### IIFE
+An `IIFE (Immediately Invoked Function Expression)` is a `JavaScript` function that executes immediately after it has been defined. Ths does not need to be called as it executes automatically.
+
+```javascript
+(() => {
+    // Code to be executed automatically
+})();
+```
+
+Just like a regular function, an `IIFE` can have `parameters`.
+
+```javascript
+((name, age) => {
+    console.log(`Hello, ${name}. You are ${age} years old.`);   
+})("Dan", 41);
+```
+
+Global objects, such as `window` and `document`, can be passed into the function to keep them within the scope of the function and avoid being in the global scope.
+
+```javascript
+((window, document) => {
+    // Code to be executed automatically
+})(window, document);
+```
+
+## ES Modules
+An `ES Module`, also called `ESM` or `ECMAScript Module`, is a built-in `JavaScript` feature to split code into separate files for sharing variables, functions, objects and classes. It uses two main keywords: `import` and `export`. Instead of putting all of the `JavaScript` code into a single file, we can separate the code. This makes the code easier to read, organise, debug and reuse.
+
+A single function can be exported using the `export` keyword.
+
+```javascript
+export function add(a, b) {
+    return a + b;
+}
+```
+
+The `default` keyword is used to specify the main value exported from a module.
+
+Once exported, a variable, function, object or class can be imported into a main `JavaScript` file using the `import` keyword. The `import` keyword allows us to use functionality from another file.
+
+```javascript
+import { add } from "./script.js"
+
+console.log(add(5, 3));
+```
+
+`ES Modules` can be used in the browser. The `type` attribute is added to the `<script>` tag with the value of `module` to tell the browser the file is a `module` and uses `import` and `export`. `ES Modules` are deferred by default so the `defer` attribute is not needed and the `<script>` tag can be added to the `<head>` section of `HTML`.
+
+`ES Modules` do not usually execute on a local machine and usually need a server to work.
+
+```html
+<script type="module" src="main.js"></script>
+```
