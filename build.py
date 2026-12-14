@@ -6,11 +6,30 @@ from markupsafe import Markup
 import markdown
 import frontmatter
 import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 TEMPLATES = ROOT / "templates"
 OUTPUT = ROOT / "dist"
+STYLES = ROOT / "src" / "styles"
+
+# Resolve CSS imports and minify them into a single stylesheet.
+esbuild = ROOT / "node_modules" / ".bin" / "esbuild"
+if not esbuild.is_file():
+    raise SystemExit("CSS build dependency missing. Run npm ci first.")
+
+subprocess.run([
+    str(esbuild),
+    str(STYLES / "main.css"),
+    "--bundle",
+    "--minify",
+    f"--outfile={OUTPUT / 'styles' / 'main.css'}",
+], check=True)
+
+# Remove separate stylesheets left by the previous copy-based build.
+for name in ("reset.css", "structure.css", "grid.css"):
+    (OUTPUT / "styles" / name).unlink(missing_ok=True)
 
 # Initialise Jinja2
 env = Environment(
@@ -78,7 +97,9 @@ for document in documents:
     page = template.render(
         **document,
         pages=pages,
-        documents=documents
+        documents=documents,
+        stylesheet_url="../" * (len(document["output_path"].parts) - 1)
+        + "styles/main.css"
     )
 
     destination = OUTPUT / document["output_path"]
