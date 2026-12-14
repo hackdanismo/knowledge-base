@@ -8,6 +8,8 @@
     <title>JavaScript</title>
     <link rel="stylesheet" href="../styles/main.css">
     <script src="../scripts/code-blocks.js" defer></script>
+    <script src="../scripts/nav.js" defer></script>
+    <script src="../scripts/sidebar.js" defer></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -20,28 +22,160 @@
     <header class="site-header">
     <div class="container">
         <nav class="site-nav" aria-label="Main navigation">
-            <a class="site-nav__brand" href="../index.html">Knowledge Base</a>
-            <ul class="site-nav__list">
-                
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="../css/index.html">CSS</a>
-                </li>
-                
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="../html/index.html">HTML</a>
-                </li>
-                
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="../javascript/index.html" aria-current="page">JavaScript</a>
-                </li>
-                
-            </ul>
+            <a class="site-nav__brand" href="../index.html">
+                <span class="site-nav__logo-mark" aria-hidden="true">KB</span>
+                <span>Knowledge Base</span>
+            </a>
+
+            <button
+                type="button"
+                class="site-nav__mobile-toggle"
+                aria-expanded="false"
+                aria-controls="site-nav-menu"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="site-nav__hamburger" aria-hidden="true"></span>
+            </button>
+
+            <div class="site-nav__menu" id="site-nav-menu">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item site-nav__item--mega" data-mega-item>
+                        <button
+                            type="button"
+                            class="site-nav__trigger"
+                            aria-expanded="false"
+                            aria-controls="mega-panel-topics"
+                        >
+                            <span>Topics</span>
+                            <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="mega-panel" id="mega-panel-topics" hidden>
+                            <div class="mega-panel__inner">
+                                <div class="mega-panel__grid">
+                                    
+                                    <div class="mega-panel__column">
+                                        <p class="mega-panel__heading">CSS</p>
+                                        <ul class="mega-panel__links">
+                                            
+                                            <li>
+                                                <a
+                                                    class="mega-panel__link"
+                                                    href="../css/index.html"
+                                                    
+                                                >
+                                                    <span class="mega-panel__link-title">CSS</span>
+                                                    
+                                                    <span class="mega-panel__link-desc">Documentation for CSS.</span>
+                                                    
+                                                </a>
+                                            </li>
+                                            
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="mega-panel__column">
+                                        <p class="mega-panel__heading">HTML</p>
+                                        <ul class="mega-panel__links">
+                                            
+                                            <li>
+                                                <a
+                                                    class="mega-panel__link"
+                                                    href="../html/index.html"
+                                                    
+                                                >
+                                                    <span class="mega-panel__link-title">HTML</span>
+                                                    
+                                                    <span class="mega-panel__link-desc">Documentation for HTML.</span>
+                                                    
+                                                </a>
+                                            </li>
+                                            
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="mega-panel__column">
+                                        <p class="mega-panel__heading">Javascript</p>
+                                        <ul class="mega-panel__links">
+                                            
+                                            <li>
+                                                <a
+                                                    class="mega-panel__link"
+                                                    href="../javascript/index.html"
+                                                     aria-current="page"
+                                                >
+                                                    <span class="mega-panel__link-title">JavaScript</span>
+                                                    
+                                                    <span class="mega-panel__link-desc">Documentation on the JavaScript programming language.</span>
+                                                    
+                                                </a>
+                                            </li>
+                                            
+                                        </ul>
+                                    </div>
+                                    
+                                </div>
+
+                                <aside class="mega-panel__spotlight">
+                                    <p class="mega-panel__spotlight-eyebrow">Knowledge Base</p>
+                                    <p class="mega-panel__spotlight-title">Explore all documentation</p>
+                                    <p class="mega-panel__spotlight-text">Browse guides, references, and examples organized by topic.</p>
+                                    <a class="mega-panel__spotlight-cta" href="../index.html">View all topics &rarr;</a>
+                                </aside>
+                            </div>
+                        </div>
+                    </li>
+
+                    
+                    <li class="site-nav__item">
+                        
+                        
+                        <a
+                            class="site-nav__link"
+                            href="../css/index.html"
+                            
+                        >CSS</a>
+                        
+                    </li>
+                    
+                    <li class="site-nav__item">
+                        
+                        
+                        <a
+                            class="site-nav__link"
+                            href="../html/index.html"
+                            
+                        >HTML</a>
+                        
+                    </li>
+                    
+                    <li class="site-nav__item">
+                        
+                        
+                        <a
+                            class="site-nav__link"
+                            href="../javascript/index.html"
+                             aria-current="page"
+                        >Javascript</a>
+                        
+                    </li>
+                    
+                </ul>
+            </div>
         </nav>
     </div>
 </header>
-    <main>
-        <div class="container">
-            <h1 id="javascript">JavaScript</h1>
+    <div class="page-layout">
+        <aside class="page-sidebar" aria-label="On this page" data-sidebar>
+    <h3 class="page-sidebar__title">On this page</h3>
+    <ul class="page-sidebar__list" data-sidebar-list></ul>
+</aside>
+        <div class="page-layout__content">
+            <main>
+                <div class="container">
+                    <h1 id="javascript">JavaScript</h1>
 <p><code>JavaScript</code> files usually end with a <code>.js</code> file extension. The <code>&lt;script&gt;</code> tag is used to add a script to <code>HTML</code> and is usually added before the closing <code>&lt;/body&gt;</code> tag.</p>
 <pre><code class="language-html">&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
 </code></pre>
@@ -246,7 +380,9 @@ Users[2].name;          // Ally
 // Access the method
 Calculator.add(2, 3);
 </code></pre>
+                </div>
+            </main>
         </div>
-    </main>
+    </div>
 </body>
 </html>

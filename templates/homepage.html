@@ -9,6 +9,8 @@
     <meta name="author" content="{{author}}">
     <link rel="stylesheet" href="{{ stylesheet_url }}">
     <script src="{{ code_script_url }}" defer></script>
+    <script src="{{ nav_script_url }}" defer></script>
+    <script src="{{ sidebar_script_url }}" defer></script>
 
     <style>
         * {
@@ -76,8 +78,11 @@
         {{content}}
     </section>
 
-    <main>
-        <h2>Explore the knowledge base</h2>
+    <div class="page-layout">
+        {% include "partials/sidebar.html" %}
+        <div class="page-layout__content">
+            <main>
+                <h2>Explore the knowledge base</h2>
 
 
 <div class="cards">
@@ -96,7 +101,9 @@
 
 </div>
 
-    </main>
+            </main>
+        </div>
+    </div>
 
 </body>
 </html>

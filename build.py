@@ -36,6 +36,22 @@ subprocess.run([
     f"--outfile={OUTPUT / 'scripts' / 'code-blocks.js'}",
 ], check=True)
 
+subprocess.run([
+    str(esbuild),
+    str(ROOT / "src" / "scripts" / "nav.js"),
+    "--bundle",
+    "--minify",
+    f"--outfile={OUTPUT / 'scripts' / 'nav.js'}",
+], check=True)
+
+subprocess.run([
+    str(esbuild),
+    str(ROOT / "src" / "scripts" / "sidebar.js"),
+    "--bundle",
+    "--minify",
+    f"--outfile={OUTPUT / 'scripts' / 'sidebar.js'}",
+], check=True)
+
 # Remove separate stylesheets left by the previous copy-based build.
 for name in ("reset.css", "structure.css", "grid.css"):
     (OUTPUT / "styles" / name).unlink(missing_ok=True)
@@ -96,6 +112,28 @@ pages = [
     if not doc["is_homepage"]
 ]
 
+# Group pages by top-level directory for mega menu sections
+nav_groups_map = {}
+for doc in pages:
+    parts = doc["output_path"].parts
+    section_key = parts[0] if len(parts) > 1 else "general"
+    if section_key not in nav_groups_map:
+        section_title = (
+            "General"
+            if section_key == "general"
+            else section_key.replace("-", " ").upper()
+            if len(section_key) <= 4
+            else section_key.replace("-", " ").title()
+        )
+        nav_groups_map[section_key] = {
+            "key": section_key,
+            "title": section_title,
+            "pages": [],
+        }
+    nav_groups_map[section_key]["pages"].append(doc)
+
+nav_groups = list(nav_groups_map.values())
+
 # Stage 2: Generate all HTML pages
 for document in documents:
 
@@ -108,11 +146,14 @@ for document in documents:
     page = template.render(
         **document,
         pages=pages,
+        nav_groups=nav_groups,
         documents=documents,
         root_prefix=root_prefix,
         current_url=document["url"],
         stylesheet_url=root_prefix + "styles/main.css",
-        code_script_url=root_prefix + "scripts/code-blocks.js"
+        code_script_url=root_prefix + "scripts/code-blocks.js",
+        nav_script_url=root_prefix + "scripts/nav.js",
+        sidebar_script_url=root_prefix + "scripts/sidebar.js",
     )
 
     destination = OUTPUT / document["output_path"]

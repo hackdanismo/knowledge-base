@@ -1,14 +1,121 @@
 <header class="site-header">
     <div class="container">
         <nav class="site-nav" aria-label="Main navigation">
-            <a class="site-nav__brand" href="{{ root_prefix }}index.html"{% if is_homepage %} aria-current="page"{% endif %}>Knowledge Base</a>
-            <ul class="site-nav__list">
-                {% for page in pages %}
-                <li class="site-nav__item">
-                    <a class="site-nav__link" href="{{ root_prefix }}{{ page.url }}"{% if page.url == current_url %} aria-current="page"{% endif %}>{{ page.title }}</a>
-                </li>
-                {% endfor %}
-            </ul>
+            <a class="site-nav__brand" href="{{ root_prefix }}index.html"{% if is_homepage %} aria-current="page"{% endif %}>
+                <span class="site-nav__logo-mark" aria-hidden="true">KB</span>
+                <span>Knowledge Base</span>
+            </a>
+
+            <button
+                type="button"
+                class="site-nav__mobile-toggle"
+                aria-expanded="false"
+                aria-controls="site-nav-menu"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="site-nav__hamburger" aria-hidden="true"></span>
+            </button>
+
+            <div class="site-nav__menu" id="site-nav-menu">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item site-nav__item--mega" data-mega-item>
+                        <button
+                            type="button"
+                            class="site-nav__trigger"
+                            aria-expanded="false"
+                            aria-controls="mega-panel-topics"
+                        >
+                            <span>Topics</span>
+                            <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="mega-panel" id="mega-panel-topics" hidden>
+                            <div class="mega-panel__inner">
+                                <div class="mega-panel__grid">
+                                    {% for group in nav_groups %}
+                                    <div class="mega-panel__column">
+                                        <p class="mega-panel__heading">{{ group.title }}</p>
+                                        <ul class="mega-panel__links">
+                                            {% for page in group.pages %}
+                                            <li>
+                                                <a
+                                                    class="mega-panel__link"
+                                                    href="{{ root_prefix }}{{ page.url }}"
+                                                    {% if page.url == current_url %} aria-current="page"{% endif %}
+                                                >
+                                                    <span class="mega-panel__link-title">{{ page.title }}</span>
+                                                    {% if page.description %}
+                                                    <span class="mega-panel__link-desc">{{ page.description }}</span>
+                                                    {% endif %}
+                                                </a>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                                <aside class="mega-panel__spotlight">
+                                    <p class="mega-panel__spotlight-eyebrow">Knowledge Base</p>
+                                    <p class="mega-panel__spotlight-title">Explore all documentation</p>
+                                    <p class="mega-panel__spotlight-text">Browse guides, references, and examples organized by topic.</p>
+                                    <a class="mega-panel__spotlight-cta" href="{{ root_prefix }}index.html">View all topics &rarr;</a>
+                                </aside>
+                            </div>
+                        </div>
+                    </li>
+
+                    {% for group in nav_groups %}
+                    <li class="site-nav__item{% if group.pages|length > 1 %} site-nav__item--mega{% endif %}"{% if group.pages|length > 1 %} data-mega-item{% endif %}>
+                        {% if group.pages|length > 1 %}
+                        <button
+                            type="button"
+                            class="site-nav__trigger"
+                            aria-expanded="false"
+                            aria-controls="mega-panel-{{ group.key }}"
+                        >
+                            <span>{{ group.title }}</span>
+                            <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="mega-panel mega-panel--compact" id="mega-panel-{{ group.key }}" hidden>
+                            <div class="mega-panel__inner mega-panel__inner--single">
+                                <div class="mega-panel__column">
+                                    <p class="mega-panel__heading">{{ group.title }}</p>
+                                    <ul class="mega-panel__links mega-panel__links--grid">
+                                        {% for page in group.pages %}
+                                        <li>
+                                            <a
+                                                class="mega-panel__link"
+                                                href="{{ root_prefix }}{{ page.url }}"
+                                                {% if page.url == current_url %} aria-current="page"{% endif %}
+                                            >
+                                                <span class="mega-panel__link-title">{{ page.title }}</span>
+                                                {% if page.description %}
+                                                <span class="mega-panel__link-desc">{{ page.description }}</span>
+                                                {% endif %}
+                                            </a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        {% set page = group.pages[0] %}
+                        <a
+                            class="site-nav__link"
+                            href="{{ root_prefix }}{{ page.url }}"
+                            {% if page.url == current_url %} aria-current="page"{% endif %}
+                        >{{ group.title }}</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
         </nav>
     </div>
 </header>

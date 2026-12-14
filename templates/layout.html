@@ -8,6 +8,8 @@
     <title>{{title}}</title>
     <link rel="stylesheet" href="{{ stylesheet_url }}">
     <script src="{{ code_script_url }}" defer></script>
+    <script src="{{ nav_script_url }}" defer></script>
+    <script src="{{ sidebar_script_url }}" defer></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -18,10 +20,15 @@
 </head>
 <body>
     {% include "partials/nav.html" %}
-    <main>
-        <div class="container">
-            {{content}}
+    <div class="page-layout">
+        {% include "partials/sidebar.html" %}
+        <div class="page-layout__content">
+            <main>
+                <div class="container">
+                    {{content}}
+                </div>
+            </main>
         </div>
-    </main>
+    </div>
 </body>
 </html>
