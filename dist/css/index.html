@@ -49,6 +49,29 @@
     padding: 0;
 }
 </code></pre>
+<h2 id="links">Links</h2>
+<p><code>HTML</code> links can be styled in <code>CSS</code> using the <code>a</code> <code>selector</code> and <code>pseudo-classes</code> to control their appearance in different states.</p>
+<pre><code class="language-css">a {
+    /* Default styling applied to all links. */
+}
+
+a:visited {}
+a:hover {}
+a:active {}
+a:focus-visible {}
+</code></pre>
+<p>Links in <code>HTML</code>:</p>
+<pre><code class="language-html">&lt;a href=&quot;#&quot;&gt;Link example&lt;/a&gt;
+</code></pre>
+<ul>
+<li><strong>a</strong>: styles all anchor elements, including visited links and anchors without an <code>href</code>.</li>
+<li><strong>a:link</strong>: only unvisited links with an <code>href</code> are styled.</li>
+<li><strong>a:visited</strong>: previously visited links.</li>
+<li><strong>a:hover</strong>: anchor elements being hovered over.</li>
+<li><strong>a:active</strong>: anchor elements being activated.</li>
+<li><strong>a:focus-visible</strong>: CSS pseudo-class that styles a link when it receives focus and the browser determines that a visible focus indicator is needed. Typically this is when navigating using the keyboard's Tab key.</li>
+</ul>
+<p>Keep link <code>pseudo-classes</code> in <code>LVHA</code> order (<code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>) to avoid conflicting styles.</p>
 <h2 id="properties">Properties</h2>
 <p><code>CSS Properties</code>, also called <code>CSS Variables</code>, are a way to store values that can be reused through a <code>CSS</code> stylesheet. To allow a CSS property to be global, nest the property inside the <code>CSS pseudo-class</code>.</p>
 <pre><code class="language-css">:root {
