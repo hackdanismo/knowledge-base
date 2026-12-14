@@ -1,6 +1,6 @@
 
 ---
-title: Getting Started
+title: JavaScript
 description: An introduction to the platform
 author: Admin
 order: 1
@@ -10,7 +10,7 @@ tags:
   - setup
 ---
 
-# Getting Started
+# JavaScript
 
 Welcome to the knowledge base.
 
