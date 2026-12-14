@@ -26,3 +26,27 @@ To select all elements within a document, the `Universal Selector (*)` is used. 
     padding: 0;
 }
 ```
+
+## Properties
+`CSS Properties`, also called `CSS Variables`, are a way to store values that can be reused through a `CSS` stylesheet. To allow a CSS property to be global, nest the property inside the `CSS pseudo-class`.
+
+```css
+:root {
+    --property-name: value;
+
+    /* Example: hex code for color stored in a CSS property. */
+    --background-color: #333;
+}
+```
+
+The `CSS property` can then be used with the `var` keyword. A fallback value can also be used should no `CSS property` value be provided.
+
+```css
+.selector {
+    property: var(--property-name);
+    property: var(--property-name, fallback-value);
+
+    /* Example: setting the background color using CSS property with a fallback value. */
+    background-color: var(--background-color, #eee);
+}
+```

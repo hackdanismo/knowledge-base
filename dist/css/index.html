@@ -33,6 +33,24 @@
     padding: 0;
 }
 </code></pre>
+<h2 id="properties">Properties</h2>
+<p><code>CSS Properties</code>, also called <code>CSS Variables</code>, are a way to store values that can be reused through a <code>CSS</code> stylesheet. To allow a CSS property to be global, nest the property inside the <code>CSS pseudo-class</code>.</p>
+<pre><code class="language-css">:root {
+    --property-name: value;
+
+    /* Example: hex code for color stored in a CSS property. */
+    --background-color: #333;
+}
+</code></pre>
+<p>The <code>CSS property</code> can then be used with the <code>var</code> keyword. A fallback value can also be used should no <code>CSS property</code> value be provided.</p>
+<pre><code class="language-css">.selector {
+    property: var(--property-name);
+    property: var(--property-name, fallback-value);
+
+    /* Example: setting the background color using CSS property with a fallback value. */
+    background-color: var(--background-color, #eee);
+}
+</code></pre>
     </main>
 </body>
 </html>
