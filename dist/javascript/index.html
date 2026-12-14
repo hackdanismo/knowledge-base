@@ -11,9 +11,6 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
             line-height: 1.7;
             color: #333;
         }
@@ -21,27 +18,30 @@
 </head>
 <body>
     <header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
-        <a class="site-nav__brand" href="../index.html">Knowledge Base</a>
-        <ul class="site-nav__list">
-            
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="../css/index.html">CSS</a>
-            </li>
-            
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="../html/index.html">HTML</a>
-            </li>
-            
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="../javascript/index.html" aria-current="page">JavaScript</a>
-            </li>
-            
-        </ul>
-    </nav>
+    <div class="container">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-nav__brand" href="../index.html">Knowledge Base</a>
+            <ul class="site-nav__list">
+                
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="../css/index.html">CSS</a>
+                </li>
+                
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="../html/index.html">HTML</a>
+                </li>
+                
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="../javascript/index.html" aria-current="page">JavaScript</a>
+                </li>
+                
+            </ul>
+        </nav>
+    </div>
 </header>
     <main>
-        <h1 id="javascript">JavaScript</h1>
+        <div class="container">
+            <h1 id="javascript">JavaScript</h1>
 <p><code>JavaScript</code> files usually end with a <code>.js</code> file extension. The <code>&lt;script&gt;</code> tag is used to add a script to <code>HTML</code> and is usually added before the closing <code>&lt;/body&gt;</code> tag.</p>
 <pre><code class="language-html">&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
 </code></pre>
@@ -246,6 +246,7 @@ Users[2].name;          // Ally
 // Access the method
 Calculator.add(2, 3);
 </code></pre>
+        </div>
     </main>
 </body>
 </html>

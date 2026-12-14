@@ -1,12 +1,14 @@
 <header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
-        <a class="site-nav__brand" href="{{ root_prefix }}index.html"{% if is_homepage %} aria-current="page"{% endif %}>Knowledge Base</a>
-        <ul class="site-nav__list">
-            {% for page in pages %}
-            <li class="site-nav__item">
-                <a class="site-nav__link" href="{{ root_prefix }}{{ page.url }}"{% if page.url == current_url %} aria-current="page"{% endif %}>{{ page.title }}</a>
-            </li>
-            {% endfor %}
-        </ul>
-    </nav>
+    <div class="container">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-nav__brand" href="{{ root_prefix }}index.html"{% if is_homepage %} aria-current="page"{% endif %}>Knowledge Base</a>
+            <ul class="site-nav__list">
+                {% for page in pages %}
+                <li class="site-nav__item">
+                    <a class="site-nav__link" href="{{ root_prefix }}{{ page.url }}"{% if page.url == current_url %} aria-current="page"{% endif %}>{{ page.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
 </header>
