@@ -242,6 +242,50 @@
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
+<h2 id="semantic-elements">Semantic Elements</h2>
+<p><code>&lt;article&gt;</code> and <code>&lt;aside&gt;</code> are two examples of <code>Semantic elements</code> within <code>HTML</code>. They describe the purpose of the content inside them, rather than how it should look.</p>
+<p>The <code>&lt;article&gt;</code> element is used when the content is self-contained and makes sense on its own, even if removed from the rest of the webpage. Examples include:</p>
+<ul>
+<li><strong>Blog post</strong></li>
+<li><strong>News article</strong></li>
+<li><strong>Forum posts</strong></li>
+<li><strong>Product cards</strong></li>
+<li><strong>User reviews</strong></li>
+</ul>
+<pre><code class="language-html">&lt;article&gt;
+    &lt;h2&gt;Learning HTML&lt;/h2&gt;
+    &lt;p&gt;HTML is used to structure webpages.&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p>The <code>&lt;aside&gt;</code> tag is used when the content is indirectly related to the main content and provides supplementary information. Examples include:</p>
+<ul>
+<li><strong>Related articles</strong></li>
+<li><strong>Additional facts</strong></li>
+<li><strong>Supplementary sidebar content</strong></li>
+<li><strong>Advertisements</strong></li>
+<li><strong>Tips and recommendations</strong></li>
+</ul>
+<pre><code class="language-html">&lt;aside&gt;
+    &lt;h3&gt;Did you know?&lt;/h3&gt;
+    &lt;p&gt;HTML stands for HyperText Markup Language.&lt;/p&gt;
+&lt;/aside&gt;
+</code></pre>
+<p>The <code>&lt;article&gt;</code> could be inside a <code>&lt;main&gt;</code> element for content inside and then <code>&lt;aside&gt;</code> can be the sidebar containing related topics.</p>
+<h2 id="images">Images</h2>
+<p>The <code>&lt;img&gt;</code> tag is used to render an image in a web page. The <code>img</code> tag usually needs the <code>alt</code> text to describe the image and it is usually recommended to have the <code>height</code> and <code>width</code> attributes to avoid <code>Content Layout Shift (CLS)</code>.</p>
+<pre><code class="language-html">&lt;img src=&quot;image.jpg&quot; height=&quot;100&quot; width=&quot;200&quot; alt=&quot;Example image description.&quot;&gt;
+</code></pre>
+<h2 id="links">Links</h2>
+<p>A link is added to a web page using the <code>&lt;a&gt;</code> tag. </p>
+<pre><code class="language-html">&lt;!-- Open internal link --&gt;
+&lt;a href=&quot;page.html&quot;&gt;Open Page&lt;/a&gt;
+&lt;!-- Open external link --&gt;
+&lt;a href=&quot;https://google.co.uk&quot;&gt;Google&lt;/a&gt;
+&lt;!-- Open link in a new browser tab/window --&gt;
+&lt;a href=&quot;https://google.co.uk&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Google&lt;/a&gt;
+&lt;!-- Open email link --&gt;
+&lt;a href=&quot;mailto:email@email.com&quot;&gt;Email&lt;/a&gt;
+</code></pre>
 <h2 id="web-components">Web Components</h2>
 <p>A <code>Web Component</code> is a reusable, custom <code>HTML</code> element that encapsulates its own <code>HTML</code>, <code>CSS</code> and <code>JavaScript</code>. It works natively in modern browsers without requiring frameworks like <code>React</code>, <code>Angular</code> or <code>Vue</code>.</p>
 <p>For example, a component is created as a custom <code>HTML</code> element. Custom element names must contain a hyphen.</p>

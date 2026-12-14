@@ -79,6 +79,62 @@ An `HTML` document usually has the file extension of `.html`. Usually, a homepag
 </html>
 ```
 
+## Semantic Elements
+`<article>` and `<aside>` are two examples of `Semantic elements` within `HTML`. They describe the purpose of the content inside them, rather than how it should look.
+
+The `<article>` element is used when the content is self-contained and makes sense on its own, even if removed from the rest of the webpage. Examples include:
+
+- **Blog post**
+- **News article**
+- **Forum posts**
+- **Product cards**
+- **User reviews**
+
+```html
+<article>
+    <h2>Learning HTML</h2>
+    <p>HTML is used to structure webpages.</p>
+</article>
+```
+
+The `<aside>` tag is used when the content is indirectly related to the main content and provides supplementary information. Examples include:
+
+- **Related articles**
+- **Additional facts**
+- **Supplementary sidebar content**
+- **Advertisements**
+- **Tips and recommendations**
+
+```html
+<aside>
+    <h3>Did you know?</h3>
+    <p>HTML stands for HyperText Markup Language.</p>
+</aside>
+```
+
+The `<article>` could be inside a `<main>` element for content inside and then `<aside>` can be the sidebar containing related topics.
+
+## Images
+The `<img>` tag is used to render an image in a web page. The `img` tag usually needs the `alt` text to describe the image and it is usually recommended to have the `height` and `width` attributes to avoid `Content Layout Shift (CLS)`.
+
+```html
+<img src="image.jpg" height="100" width="200" alt="Example image description.">
+```
+
+## Links
+A link is added to a web page using the `<a>` tag. 
+
+```html
+<!-- Open internal link -->
+<a href="page.html">Open Page</a>
+<!-- Open external link -->
+<a href="https://google.co.uk">Google</a>
+<!-- Open link in a new browser tab/window -->
+<a href="https://google.co.uk" target="_blank" rel="noopener noreferrer">Google</a>
+<!-- Open email link -->
+<a href="mailto:email@email.com">Email</a>
+```
+
 ## Web Components
 A `Web Component` is a reusable, custom `HTML` element that encapsulates its own `HTML`, `CSS` and `JavaScript`. It works natively in modern browsers without requiring frameworks like `React`, `Angular` or `Vue`.
 
