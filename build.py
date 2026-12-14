@@ -24,7 +24,16 @@ subprocess.run([
     str(STYLES / "main.css"),
     "--bundle",
     "--minify",
+    "--legal-comments=external",
     f"--outfile={OUTPUT / 'styles' / 'main.css'}",
+], check=True)
+
+subprocess.run([
+    str(esbuild),
+    str(ROOT / "src" / "scripts" / "code-blocks.js"),
+    "--bundle",
+    "--minify",
+    f"--outfile={OUTPUT / 'scripts' / 'code-blocks.js'}",
 ], check=True)
 
 # Remove separate stylesheets left by the previous copy-based build.
@@ -99,7 +108,9 @@ for document in documents:
         pages=pages,
         documents=documents,
         stylesheet_url="../" * (len(document["output_path"].parts) - 1)
-        + "styles/main.css"
+        + "styles/main.css",
+        code_script_url="../" * (len(document["output_path"].parts) - 1)
+        + "scripts/code-blocks.js"
     )
 
     destination = OUTPUT / document["output_path"]

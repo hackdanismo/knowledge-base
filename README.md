@@ -55,6 +55,33 @@ source stylesheets stay in `src/styles/`. Both HTML templates link to
 `main.css`, using a relative path that also works for nested pages.
 Existing template-specific styles remain in the templates.
 
+## Code snippets
+
+Use fenced Markdown blocks with a language name, such as `javascript`, `html`,
+`css`, or `python`, for syntax highlighting. Every block gets a Copy button
+that copies the original code, preserving indentation and line breaks.
+Unlabelled blocks and unsupported languages remain readable plain code.
+
+````markdown
+```javascript
+const greeting = "Hello";
+console.log(greeting);
+```
+
+```bash
+npm ci
+```
+````
+
+Blocks labelled `bash`, `shell`, `sh`, or `zsh` use a macOS-style terminal
+window. This is a visual presentation; commands are not executed. Omit prompt
+characters such as `$` unless you want them included in the copied text.
+
+Highlight.js and the copy controls are bundled locally from
+`src/scripts/code-blocks.js` into `dist/scripts/code-blocks.js`; no CDN is
+required. Styles live in `src/styles/code-blocks.css`. Run `npm ci` after
+pulling dependency changes, then rebuild with `.venv/bin/python build.py`.
+
 ## Start the local web server
 
 ```bash
