@@ -103,14 +103,16 @@ for document in documents:
         f"{document['template']}.html"
     )
 
+    root_prefix = "../" * (len(document["output_path"].parts) - 1)
+
     page = template.render(
         **document,
         pages=pages,
         documents=documents,
-        stylesheet_url="../" * (len(document["output_path"].parts) - 1)
-        + "styles/main.css",
-        code_script_url="../" * (len(document["output_path"].parts) - 1)
-        + "scripts/code-blocks.js"
+        root_prefix=root_prefix,
+        current_url=document["url"],
+        stylesheet_url=root_prefix + "styles/main.css",
+        code_script_url=root_prefix + "scripts/code-blocks.js"
     )
 
     destination = OUTPUT / document["output_path"]
