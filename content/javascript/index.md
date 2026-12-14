@@ -1,8 +1,7 @@
-
 ---
 title: JavaScript
-description: An introduction to the platform
-author: Admin
+description: Documentation on the JavaScript programming language.
+author: Dan Jackson
 order: 1
 featured: true
 tags:
@@ -147,6 +146,33 @@ console.log(add(5, 3));
 <script type="module" src="main.js"></script>
 ```
 
+## Document
+An element in `HTML` can be selected by using the `document.querySelector()` method. This selects and returns the first element matching the selector. It allows `JavaScript` to access, modify and interact with `HTML` elements.
+
+```javascript
+const button = document.querySelector(".button");
+
+button.addEventListener("click", () => {
+    console.log("Button element has been clicked.");
+});
+```
+
+The element has a `class`:
+
+```html
+<button type="button" class="button">Button</button>
+```
+
+To select all matching elements, use `document.querySelectorAll()`.
+
+```javascript
+const button = document.querySelectorAll(".button");
+
+buttons.forEach(button => {
+    console.log(button);
+});
+```
+
 ## Objects
 `Objects` are used in `JavaScript` to store related information together within a single entity. An object contains `properties` to hold data and functions called `methods`.
 
@@ -186,4 +212,106 @@ const Users = [
     { name: "Peat", age: 9 },
     { name: "Ally", age: 19 },
 ];
+```
+
+To access a property inside the array within the object:
+
+```javascript
+Users[0].name;          // Dan
+Users[1].name;          // Peat
+Users[2].name;          // Ally
+```
+
+## Class
+A `class` is a blueprint for creating multiple objects that share the same `properties` and `methods`. Classes are especially useful when we want to create multiple objects that behave similarly without repeating the code. The `class` keyword is used to define a class in `JavaScript`. 
+
+With a class, a `constructor()` method is often found. This runs when a new object is created from the class.
+
+```javascript
+class ClassName {
+    constructor() {
+        // This special constructor method runs when we create a new object
+    }
+}
+```
+
+We add `properties` inside of the `constructor()` method. The `this` keyword shows that the property belongs to the object.
+
+```javascript
+class ClassName {
+    constructor() {
+        // Create the properties when an object is created
+        this.property = property;
+    }
+}
+```
+
+Functions can be added to a class. A function is known as a `method`.
+
+```javascript
+class ClassName {
+    constructor() {
+        // Create the properties when an object is created
+        this.property = property;
+    }
+
+    // Methods
+    method() {
+        // Code to be executed whem the method is called
+    }
+}
+```
+
+Once a class has been defined, an `object` can be created. This is an `instance` of the class. An instance is defined using the `new` keyword.
+
+```javascript
+const instance = new ClassName();
+```
+
+Once an instance has been created a `method` can then be called.
+
+```javascript
+instance.method();
+```
+
+A class can be exported using the `export` keyword:
+
+
+```javascript
+export class ClassName {
+    constructor() {
+        // Create the properties when an object is created
+        this.property = property;
+    }
+}
+```
+
+To build a JavaScript library, similar to `jQuery`, a `class` could be used.
+
+```javascript
+export default class Library {
+    constructor(selector) {
+        this.elements = document.querySelectorAll(selector);
+    }
+}
+```
+
+### Static
+The `static` keyword is used for `properties` and `methods` that belong to the class itself and cannot be accessed by an instance.
+
+```javascript
+class Calculator {
+    // This method belongs to the class itself
+    static add(a, b) {
+        return a + b;
+    }
+
+    // This method belongs to the class itself
+    static subtract(a, b) {
+        return a - b;
+    }
+}
+
+// Access the method
+Calculator.add(2, 3);
 ```
