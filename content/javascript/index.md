@@ -146,3 +146,44 @@ console.log(add(5, 3));
 ```html
 <script type="module" src="main.js"></script>
 ```
+
+## Objects
+`Objects` are used in `JavaScript` to store related information together within a single entity. An object contains `properties` to hold data and functions called `methods`.
+
+```javascript
+const User = {
+    // Properties
+    name: "Dan",
+    age: 41,
+    isLoggedIn: true,
+
+    // Methods
+    greet() {
+        console.log(`Hello, ${this.name}`);
+    }
+}
+```
+
+`Dot notation` is used to access property values inside of an object.
+
+```javascript
+User.name
+User.age
+User.isLoggedIn
+```
+
+`Methods` can be called like a function:
+
+```javascript
+User.greet();
+```
+
+Objects can also contain an array of objects. This is common in real-world applications especially when working with `APIs` and `databases`.
+
+```javascript
+const Users = [
+    { name: "Dan", age: 41 },
+    { name: "Peat", age: 9 },
+    { name: "Ally", age: 19 },
+];
+```
