@@ -106,6 +106,126 @@ console.log(add(5, 3));
 <p><code>ES Modules</code> do not usually execute on a local machine and usually need a server to work.</p>
 <pre><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;
 </code></pre>
+<h2 id="document">Document</h2>
+<p>An element in <code>HTML</code> can be selected by using the <code>document.querySelector()</code> method. This selects and returns the first element matching the selector. It allows <code>JavaScript</code> to access, modify and interact with <code>HTML</code> elements.</p>
+<pre><code class="language-javascript">const button = document.querySelector(&quot;.button&quot;);
+
+button.addEventListener(&quot;click&quot;, () =&gt; {
+    console.log(&quot;Button element has been clicked.&quot;);
+});
+</code></pre>
+<p>The element has a <code>class</code>:</p>
+<pre><code class="language-html">&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Button&lt;/button&gt;
+</code></pre>
+<p>To select all matching elements, use <code>document.querySelectorAll()</code>.</p>
+<pre><code class="language-javascript">const button = document.querySelectorAll(&quot;.button&quot;);
+
+buttons.forEach(button =&gt; {
+    console.log(button);
+});
+</code></pre>
+<h2 id="objects">Objects</h2>
+<p><code>Objects</code> are used in <code>JavaScript</code> to store related information together within a single entity. An object contains <code>properties</code> to hold data and functions called <code>methods</code>.</p>
+<pre><code class="language-javascript">const User = {
+    // Properties
+    name: &quot;Dan&quot;,
+    age: 41,
+    isLoggedIn: true,
+
+    // Methods
+    greet() {
+        console.log(`Hello, ${this.name}`);
+    }
+}
+</code></pre>
+<p><code>Dot notation</code> is used to access property values inside of an object.</p>
+<pre><code class="language-javascript">User.name
+User.age
+User.isLoggedIn
+</code></pre>
+<p><code>Methods</code> can be called like a function:</p>
+<pre><code class="language-javascript">User.greet();
+</code></pre>
+<p>Objects can also contain an array of objects. This is common in real-world applications especially when working with <code>APIs</code> and <code>databases</code>.</p>
+<pre><code class="language-javascript">const Users = [
+    { name: &quot;Dan&quot;, age: 41 },
+    { name: &quot;Peat&quot;, age: 9 },
+    { name: &quot;Ally&quot;, age: 19 },
+];
+</code></pre>
+<p>To access a property inside the array within the object:</p>
+<pre><code class="language-javascript">Users[0].name;          // Dan
+Users[1].name;          // Peat
+Users[2].name;          // Ally
+</code></pre>
+<h2 id="class">Class</h2>
+<p>A <code>class</code> is a blueprint for creating multiple objects that share the same <code>properties</code> and <code>methods</code>. Classes are especially useful when we want to create multiple objects that behave similarly without repeating the code. The <code>class</code> keyword is used to define a class in <code>JavaScript</code>. </p>
+<p>With a class, a <code>constructor()</code> method is often found. This runs when a new object is created from the class.</p>
+<pre><code class="language-javascript">class ClassName {
+    constructor() {
+        // This special constructor method runs when we create a new object
+    }
+}
+</code></pre>
+<p>We add <code>properties</code> inside of the <code>constructor()</code> method. The <code>this</code> keyword shows that the property belongs to the object.</p>
+<pre><code class="language-javascript">class ClassName {
+    constructor() {
+        // Create the properties when an object is created
+        this.property = property;
+    }
+}
+</code></pre>
+<p>Functions can be added to a class. A function is known as a <code>method</code>.</p>
+<pre><code class="language-javascript">class ClassName {
+    constructor() {
+        // Create the properties when an object is created
+        this.property = property;
+    }
+
+    // Methods
+    method() {
+        // Code to be executed whem the method is called
+    }
+}
+</code></pre>
+<p>Once a class has been defined, an <code>object</code> can be created. This is an <code>instance</code> of the class. An instance is defined using the <code>new</code> keyword.</p>
+<pre><code class="language-javascript">const instance = new ClassName();
+</code></pre>
+<p>Once an instance has been created a <code>method</code> can then be called.</p>
+<pre><code class="language-javascript">instance.method();
+</code></pre>
+<p>A class can be exported using the <code>export</code> keyword:</p>
+<pre><code class="language-javascript">export class ClassName {
+    constructor() {
+        // Create the properties when an object is created
+        this.property = property;
+    }
+}
+</code></pre>
+<p>To build a JavaScript library, similar to <code>jQuery</code>, a <code>class</code> could be used.</p>
+<pre><code class="language-javascript">export default class Library {
+    constructor(selector) {
+        this.elements = document.querySelectorAll(selector);
+    }
+}
+</code></pre>
+<h3 id="static">Static</h3>
+<p>The <code>static</code> keyword is used for <code>properties</code> and <code>methods</code> that belong to the class itself and cannot be accessed by an instance.</p>
+<pre><code class="language-javascript">class Calculator {
+    // This method belongs to the class itself
+    static add(a, b) {
+        return a + b;
+    }
+
+    // This method belongs to the class itself
+    static subtract(a, b) {
+        return a - b;
+    }
+}
+
+// Access the method
+Calculator.add(2, 3);
+</code></pre>
     </main>
 </body>
 </html>
